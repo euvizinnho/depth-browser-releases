@@ -1,64 +1,62 @@
 # Depth Browser — downloads
 
-![Última versão](https://img.shields.io/github/v/release/euvizinnho/depth-browser-releases?label=vers%C3%A3o&color=5a91fb)
+![Latest version](https://img.shields.io/github/v/release/euvizinnho/depth-browser-releases?label=version&color=5a91fb)
 ![Downloads](https://img.shields.io/github/downloads/euvizinnho/depth-browser-releases/total?label=downloads&color=5a91fb)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4)
 
-Instaladores do **Depth Browser** e os metadados que o atualizador automático
-consulta (`latest.yml` e equivalentes).
+Installers for **Depth Browser** and the metadata its automatic updater reads
+(`latest.yml` and equivalents).
 
-Este repositório **não contém código-fonte** — ele existe apenas para que os
-apps já instalados consigam baixar as atualizações sem precisar de um token,
-e para que qualquer pessoa consiga baixar o instalador sem uma conta no
-GitHub. [Site oficial](https://www.depthbrowser.site) · [Ajuda](https://www.depthbrowser.site/ajuda)
+This repository **contains no source code**. It exists so that installed copies
+can download updates without a token, and so that anyone can download the
+installer without a GitHub account.
+[Official website](https://www.depthbrowser.site) · [Help](https://www.depthbrowser.site/ajuda)
 
-## Índice
+## Contents
 
-- [Baixar](#baixar)
-- [Instalar por comando (PowerShell)](#instalar-por-comando-powershell)
-- [Baixar por comando, sem instalar](#baixar-por-comando-sem-instalar)
-- ["O Windows protegeu o computador"](#o-windows-protegeu-o-computador)
-- [Como conferir que o arquivo é o mesmo que foi publicado](#como-conferir-que-o-arquivo-é-o-mesmo-que-foi-publicado)
-- [Atualizações](#atualizações)
-- [Desinstalar](#desinstalar)
-- [Perguntas frequentes](#perguntas-frequentes)
+- [Download](#download)
+- [Install from the command line (PowerShell)](#install-from-the-command-line-powershell)
+- [Download from the command line without installing](#download-from-the-command-line-without-installing)
+- ["Windows protected your PC"](#windows-protected-your-pc)
+- [Verify that the file is the published one](#verify-that-the-file-is-the-published-one)
+- [Updates](#updates)
+- [Uninstall](#uninstall)
+- [FAQ](#faq)
 
-## Baixar
+## Download
 
-Pegue a versão mais recente em **[Releases](../../releases/latest)**.
+Get the latest version from **[Releases](../../releases/latest)**.
 
-| Sistema | Arquivo |
+| System | File |
 | --- | --- |
-| Windows 10 / 11 (64 bits) | `Depth-Browser-Setup-<versão>.exe` |
+| Windows 10 / 11 (64-bit) | `Depth-Browser-Setup-<version>.exe` |
 
-macOS e Linux ainda não têm build — acompanhe as [Releases](../../releases)
-para quando saírem.
+There are no macOS or Linux builds yet. Watch [Releases](../../releases) for them.
 
-## Instalar por comando (PowerShell)
+## Install from the command line (PowerShell)
 
-Baixa a versão mais recente, confere o hash contra o que o build publicou e
-abre o instalador — sem precisar visitar a página de releases:
+Downloads the latest version, checks its hash against the one published by the
+build and opens the installer, with no need to visit the releases page:
 
 ```powershell
 irm https://raw.githubusercontent.com/euvizinnho/depth-browser-releases/main/scripts/install.ps1 | iex
 ```
 
-`irm` e `iex` são apelidos do PowerShell para `Invoke-RestMethod` e
-`Invoke-Expression`; já vêm prontos em qualquer Windows 10/11. Prefere ler o
-script antes de rodar? Ele está em [`scripts/install.ps1`](scripts/install.ps1) —
-é só isso que o comando acima baixa e executa, nada além disso.
+`irm` and `iex` are PowerShell aliases for `Invoke-RestMethod` and
+`Invoke-Expression`, available on any Windows 10/11. Want to read the script
+first? It is [`scripts/install.ps1`](scripts/install.ps1). The command above
+downloads and runs that file and nothing else.
 
-Rodando pelo **Prompt de Comando (cmd)** em vez do PowerShell, chame o
-PowerShell a partir dele:
+From **Command Prompt (cmd)**, call PowerShell:
 
 ```cmd
 powershell -Command "irm https://raw.githubusercontent.com/euvizinnho/depth-browser-releases/main/scripts/install.ps1 | iex"
 ```
 
-## Baixar por comando, sem instalar
+## Download from the command line without installing
 
-Só o arquivo, sem abrir o instalador nem conferir hash — útil em scripts
-próprios:
+Only the file, without opening the installer or checking the hash. Useful in your
+own scripts:
 
 ```powershell
 $release = irm https://api.github.com/repos/euvizinnho/depth-browser-releases/releases/latest
@@ -66,78 +64,71 @@ $asset = $release.assets | Where-Object { $_.name -like '*.exe' }
 irm $asset.browser_download_url -OutFile $asset.name
 ```
 
-Sabendo já o número da versão, dá pra baixar direto com `curl` (disponível
-por padrão desde o Windows 10 versão 1803):
+If you already know the version number, you can use `curl` (included since
+Windows 10 version 1803). Replace both occurrences of `<version>`:
 
 ```cmd
-curl -L -o Depth-Browser-Setup.exe "https://github.com/euvizinnho/depth-browser-releases/releases/download/v1.3.1/Depth-Browser-Setup-1.3.1.exe"
+curl -L -o Depth-Browser-Setup.exe "https://github.com/euvizinnho/depth-browser-releases/releases/download/v<version>/Depth-Browser-Setup-<version>.exe"
 ```
 
-Troque `v1.3.1` pela versão que quer — a URL muda a cada release, então esse
-comando fica desatualizado; para sempre pegar a mais recente sem descobrir o
-número à mão, use o script do PowerShell acima.
+To always get the latest version without looking up the number, use the
+PowerShell script above.
 
-## "O Windows protegeu o computador"
+## "Windows protected your PC"
 
-Ao abrir o instalador, o **SmartScreen** vai exibir esse aviso:
+When you open the installer, **SmartScreen** shows this warning:
 
-> O Microsoft Defender SmartScreen impediu que um aplicativo não reconhecido
-> fosse iniciado.
+> Microsoft Defender SmartScreen prevented an unrecognized app from starting.
 
-Isso acontece porque o instalador **não tem assinatura digital** — um
-certificado de código custa a partir de ~US$ 10/mês e ainda não foi adquirido
-para este projeto. O aviso é sobre a *ausência de certificado*, não sobre o
-conteúdo do arquivo.
+This happens because the installer is **not digitally signed**: a code signing
+certificate has a recurring cost and has not been purchased for this project
+yet. The warning is about the *missing certificate*, not about the contents of
+the file.
 
-Para instalar mesmo assim:
+To install anyway:
 
-1. Clique em **Mais informações**
-2. Clique em **Executar assim mesmo**
+1. Click **More info**
+2. Click **Run anyway**
 
-## Como conferir que o arquivo é o mesmo que foi publicado
+## Verify that the file is the published one
 
-Cada release traz um `latest.yml` com o hash SHA-512 do instalador. Se você
-instalou pelo [script do PowerShell](#instalar-por-comando-powershell), essa
-conferência já foi feita automaticamente. Para checar à mão um arquivo que
-você já baixou:
+Each release includes a `latest.yml` with the installer's SHA-512 hash. If you
+installed with the [PowerShell script](#install-from-the-command-line-powershell),
+this check already ran. To check a downloaded file by hand:
 
 ```powershell
-$bytes = [System.IO.File]::ReadAllBytes("Depth-Browser-Setup-1.3.1.exe")
+$bytes = [System.IO.File]::ReadAllBytes((Resolve-Path "Depth-Browser-Setup-<version>.exe"))
 [Convert]::ToBase64String([System.Security.Cryptography.SHA512]::Create().ComputeHash($bytes))
 ```
 
-O resultado deve ser idêntico ao campo `sha512` do `latest.yml` da mesma
-release ([exemplo](../../releases/latest/download/latest.yml)). Batendo, o
-arquivo é exatamente o que o build gerou.
+The result must match the `sha512` field in the `latest.yml` of the same release
+([latest](../../releases/latest/download/latest.yml)). If it matches, the file is
+exactly what the build produced.
 
-## Atualizações
+## Updates
 
-Depois de instalado, o Depth se atualiza sozinho: verifica ao abrir e a cada
-3 horas, baixa em segundo plano e avisa quando estiver pronto.
+Once installed, Depth updates itself: it checks on startup and every 3 hours,
+downloads in the background and tells you when the update is ready.
 
-O download é **incremental** — compara a versão instalada com a nova e busca
-só os trechos que mudaram, em vez do instalador inteiro.
+The download is **incremental**: it fetches only the parts that changed instead
+of the whole installer.
 
-## Desinstalar
+## Uninstall
 
-Como qualquer programa do Windows: **Configurações → Aplicativos → Aplicativos
-instalados → Depth Browser → Desinstalar**. O instalador não deixa nenhum
-processo em segundo plano nem se registra para abrir sozinho — desinstalar
-remove tudo.
+Like any Windows program: **Settings → Apps → Installed apps → Depth Browser →
+Uninstall**.
 
-## Perguntas frequentes
+## FAQ
 
-**Por que não está na Microsoft Store?**
-Publicar lá exige um cadastro de desenvolvedor pago e uma revisão por
-aplicativo. Nada descarta o futuro, mas por ora a distribuição é direta.
+**Why isn't it in the Microsoft Store?**
+Publishing there requires a developer account and a review of the app. It is not
+ruled out, but for now distribution is direct.
 
-**O instalador é seguro mesmo sem assinatura?**
-O arquivo é público e o hash de cada release é publicado junto (ver
-[verificação](#como-conferir-que-o-arquivo-é-o-mesmo-que-foi-publicado)) — o
-que falta é só o *selo* de um certificado pago, não uma checagem de
-conteúdo. Quem preferir, pode conferir o hash antes de instalar.
+**Is the installer safe without a signature?**
+The file is public and each release publishes its hash (see
+[verification](#verify-that-the-file-is-the-published-one)). What is missing is
+the *seal* of a paid certificate. You can check the hash before installing.
 
-**Por que este repositório não tem o código-fonte?**
-O código do Depth Browser fica em um repositório privado. Este aqui existe
-só para hospedar os binários publicamente, sem expor um token de acesso
-dentro do app instalado.
+**Why doesn't this repository have the source code?**
+Depth Browser's code lives in a private repository. This one only hosts the
+binaries publicly, so that no access token has to be shipped inside the app.
