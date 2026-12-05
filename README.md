@@ -120,9 +120,9 @@ Uninstall**.
 
 ## FAQ
 
-**Why isn't it in the Microsoft Store?**
-Publishing there requires a developer account and a review of the app. It is not
-ruled out, but for now distribution is direct.
+**Is it in the Microsoft Store?**
+Yes. You can [get Depth Browser from the Microsoft Store](https://apps.microsoft.com/detail/9PHBJS0J5NF5),
+or download the installer from this repository.
 
 **Is the installer safe without a signature?**
 The file is public and each release publishes its hash (see
